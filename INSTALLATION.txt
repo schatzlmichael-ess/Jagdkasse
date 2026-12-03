@@ -1,0 +1,27 @@
+JAGDKASSE GRATLSPITZ – VERSION 1.0
+
+Kosten: keine Software-Lizenz, keine Server-Datenbank, keine Apple-Entwicklermitgliedschaft. GitHub Pages ist derzeit für öffentliche Repositories kostenlos. Für die einmalige Einrichtung sind ein kostenloses GitHub-Konto und Internetzugang erforderlich. Keine Garantie für zukünftige Angebote des Hosting-Anbieters.
+
+EINMALIGE INSTALLATION (am PC am einfachsten, auch ohne Mac)
+1. ZIP entpacken. Die Dateien in diesem Ordner sind die fertige App. Kein Build erforderlich.
+2. Auf https://github.com ein kostenloses Konto erstellen bzw. anmelden.
+3. Unter https://github.com/new ein öffentliches Repository namens jagdkasse erstellen. Optional README hinzufügen. Repository erstellen.
+4. Im Repository Add file > Upload files auswählen. Alle entpackten App-Dateien (index.html, style.css, core.js, xlsx.js, app.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png) direkt ins Hauptverzeichnis hochladen. Commit changes wählen. Keine privaten Excel-Dateien, Belege oder Backups hochladen!
+5. Settings > Pages > Source: Deploy from a branch. Branch: main, Folder: / (root), Save. GitHub zeigt nach Veröffentlichung die tatsächliche HTTPS-Adresse an.
+6. Diese Adresse in Safari auf dem iPhone öffnen. Teilen > Zum Home-Bildschirm > Als Web-App öffnen aktivieren > Hinzufügen.
+7. App vom Home-Bildschirm starten. Erst nach vollständigem ersten Laden offline testen: Flugmodus einschalten, App öffnen. Noch keine echten Daten erfassen, wenn die App nicht funktioniert.
+8. Zahnrad > Excel importieren: bisherige Originaldatei lokal aus Dateien wählen. Alternativ Partnernamen, Anfangsbestand und Startdatum in Einstellungen eintragen. 50/50 ist voreingestellt. Die App startet ohne Musterbuchungen. Die wiedergefundene Excel-Vorlage enthielt keine ausgefüllten Buchungen; nutze deine aktuelle Datei, falls du sie weitergeführt hast.
+
+BEDIENUNG
+Übersicht: Kontostand zum Ende des ausgewählten Jahres, Einnahmen/Ausgaben, Kostenanteile, rechnerischer Partnerausgleich.
+Kassenbuch: tatsächliche Kontobewegungen (Einlage, Einnahme, Ausgabe, Entnahme, Auslagenersatz). Private Ausgaben ausschließlich als Privatauslage erfassen. Bei Erstattung in der Privatauslage auf Erstattung buchen tippen; Teilbeträge möglich. Erstattungen werden nicht doppelt als Aufwand gerechnet.
+Belege: Fotos, Bilddateien und PDFs können direkt an Buchungen oder freien Notizen gespeichert werden. Notizen können später zugeordnet werden. Bildkomprimierung erfolgt nach Möglichkeit; wichtige Originalbelege separat aufbewahren. Belege ohne Buchung haben keine Auswirkung auf die Abrechnung.
+Auswertung: Kalenderjahr, Monatsübersicht, Kategorien, Partnerabrechnung und Journal. PDF über die Druckfunktion erstellen (iPhone: Druckvorschau öffnen und über Teilen in Dateien sichern). Excel enthält sämtliche Buchungsjahre, Notiztexte und Jahresübersicht zum ausgewählten Jahr, keine Fotodateien. Das vollständige JSON-Backup enthält alle Anhänge.
+
+DATENSICHERUNG / DATENSCHUTZ
+Alle Buchungen, Namen, Belege und Notizen werden lokal in IndexedDB gespeichert; es gibt keine Datenübertragung an einen Server durch den App-Code. GitHub erhält die üblichen Zugriffs-/Hostingdaten. Der öffentliche Quellcode enthält den App-Namen, aber keine privaten Buchungen und keine vollständigen Partnernamen. Keine Excel-Datei und kein Backup auf GitHub veröffentlichen.
+Sicherung regelmäßig in Dateien oder externem Speicher ablegen. Die App erinnert beim Öffnen nach 14 Tagen. Ein Backup ist erst sicher, wenn die Datei tatsächlich gespeichert wurde. Verlust des Geräts, Löschen der Website-Daten, Speicherbereinigung oder ein Wechsel der Webadresse können die lokale Datenbank unzugänglich machen. Lokale Daten sind nicht eigenständig verschlüsselt; Gerätesperre verwenden und Backups privat halten. Kein Login und keine automatische Cloud-Synchronisierung.
+Wiederherstellung und Excel-Import ersetzen alle vorhandenen Daten nach Bestätigung. Vor jedem Import ein Backup machen. Excel ersetzt nicht die Vollsicherung, weil Fotos/PDFs fehlen. Der Aufteilungsschlüssel wirkt auf die gesamte Historie, nicht nur auf zukünftige Buchungen. Die Abrechnung ist eine interne Einnahmen-/Ausgabenübersicht, keine revisionssichere steuerliche Buchhaltung.
+
+TECHNIK
+PWA, IndexedDB, Service Worker. Kein externer Dienst außer statischem HTTPS-Hosting, keine externen Bibliotheken. Excel-Import für die ursprüngliche Jagdkonto-Vorlage und den eigenen Export; benötigt einen aktuellen Browser mit DecompressionStream('deflate-raw') für komprimierte XLSX-Dateien. Keine automatische OCR oder Bankanbindung. Vor produktiver Nutzung mit Testbuchung, Erstattung, Foto, Backup/Wiederherstellung und Flugmodus prüfen. Bei Updates vorher Backup erstellen und dieselbe Webadresse beibehalten.
